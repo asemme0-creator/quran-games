@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ألعاب القرآن الكريم</title>
-<meta name="claude:search" content="Arabic Quran games for all 114 surahs, by juz, surah or verse range. Memory, matching, ordering, quiz, balloon and fishing games, tajweed games on noon and meem rules, a guided memorisation journey, a daily challenge, a surah map with stars, certificates and homework links. Teacher tools: name wheel, timer, repetition counter. Solo or two teams, three levels. Bright cartoon scenes with a lantern mascot, similar to Wordwall activities.">
 <meta name="description" content="ألعاب تفاعلية لحفظ القرآن الكريم ومراجعته وتعلّم التجويد: ١١٤ سورة و٣٠ جزءًا. المعلم عاصم مصباح.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://asemme0-creator.github.io/quran-games/">
 <meta property="og:title" content="ألعاب القرآن الكريم"><meta property="og:description" content="العب واحفظ وراجع مع فانوس. المعلم عاصم مصباح، واتساب 01099008145">
 <meta property="og:image" content="https://asemme0-creator.github.io/quran-games/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2a1a4a"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
@@ -27,6 +27,7 @@ button:hover{transform:translateY(-2px)}button:active{transform:translateY(4px);
 </style></head><body><div id="bg" aria-hidden="true"></div>
 <main id="home">
 <style>
+.bd{display:flex;align-items:center;gap:14px;background:#7fdc6a;border:4px solid var(--ink);border-radius:24px;padding:10px;margin-bottom:14px;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:inset 0 -9px 0 #0000001f,0 6px 0 var(--ink)}.bd svg{flex:none;width:112px;height:76px;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:4px}.bd b{display:block;font-size:24px;line-height:1.2}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding-block:22px 18px}.top>svg{width:clamp(96px,22vw,170px);height:clamp(140px,32vw,240px)}
 .sign{text-align:center;background:var(--sun);padding:18px 14px 20px;box-shadow:inset 0 -9px 0 #0000001c,0 8px 0 var(--ink)}.sign h1{font-size:clamp(32px,8vw,60px);line-height:1.05}.sign p{margin:6px 0 0;font-size:clamp(16px,3.6vw,20px);font-weight:700}
 .set{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:end}.set label,.lab{font-weight:700;display:grid;gap:4px}.set select{width:100%;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px}
@@ -45,8 +46,8 @@ footer{margin-top:30px;background:var(--ink);color:#fff;text-align:center;paddin
 <h2 class="ttl">اختر لعبتك</h2><div class="games" id="games"></div>
 <h2 class="ttl">ألعاب التجويد</h2><div class="games three" id="games2"></div>
 <details class="pan" style="margin-top:16px"><summary>أحكام النون والميم في سطور</summary><div class="rules" id="rules"></div></details>
-<h2 class="ttl">أدوات المعلم</h2><div class="games three" id="games3"></div>
-<div class="pan" style="margin-top:16px"><h3>رابط الواجب</h3><p style="margin:4px 0 10px">اختر اللعبة، وستفتح عند الطالب مباشرة على السور المختارة في الأعلى. شارك الصفحة أولًا ليتمكن الطلاب من فتحها.</p><div class="set"><label for="hw">اللعبة<select id="hw"></select></label><button id="hwb" style="--c:#8be0ff">انسخ رابط الواجب</button></div><input id="hwl" readonly dir="ltr" aria-label="رابط الواجب" style="margin-top:12px"></div>
+<h2 class="ttl">أدوات المعلم</h2><a class="bd" href="board/"><svg viewBox="0 0 120 80" aria-hidden="true"><g stroke="#2a1a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 66 24 78M86 66l10 12"/><rect x="8" y="6" width="104" height="60" rx="8" fill="#2f7d62"/><path d="M22 50q12-26 26-10t26-14" fill="none" stroke="#ffd23f"/><path d="M78 20h20M78 32h14" stroke="#fff"/></g></svg><span><b>سبورة القرآن التفاعلية</b>مصحف المدينة، قلم وأشكال، تجويد وإخفاء وتلاوة</span></a><div class="games three" id="games3"></div>
+<div class="pan" style="margin-top:16px"><h3>رابط الواجب</h3><p style="margin:4px 0 10px">اختر اللعبة، وستفتح عند الطالب مباشرة على السور المختارة في الأعلى.</p><div class="set"><label for="hw">اللعبة<select id="hw"></select></label><button id="hwb" style="--c:#8be0ff">انسخ رابط الواجب</button></div><input id="hwl" readonly dir="ltr" aria-label="رابط الواجب" style="margin-top:12px"></div>
 <h2 class="ttl">خريطة السور</h2><div class="pan"><p style="margin:0 0 12px;text-align:center" id="tot"></p><label for="find" class="lab" style="margin-bottom:12px">ابحث عن سورة<input id="find" type="search" autocomplete="off"></label><div id="map"></div></div>
 <h2 class="ttl">أزياء فانوس</h2><div class="pan"><p style="margin:0 0 12px;text-align:center">كل زيّ يفتح بعدد من نجوم الخريطة.</p><div class="map" id="skins"></div></div>
 </div></div>
@@ -244,4 +245,5 @@ const players=v=>{two=st.two=v;$('p1').setAttribute('aria-pressed',!v);$('p2').s
 const mute=()=>$('mute').textContent='الصوت: '+(st.sound?'يعمل':'مغلق');$('mute').onclick=()=>{st.sound=!st.sound;mute();save()};$('back').onclick=home;
 if(!document.fullscreenEnabled)$('full').hidden=true;$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch{}};
 players(two);mute();theme(st.theme);setScope(st.scope);route();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })()</script></body></html>
