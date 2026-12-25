@@ -1,5 +1,5 @@
 // يحفظ الموقع على الجهاز ليعمل بدون نت بعد أول فتح
-const V='quran-v1',F='quran-fonts',CORE=['./','index.html','quran.json','tajweed.json','icon.svg','amiri-quran.woff2','board/','board/pages.json','board/tajweed2.json'];
+const V='quran-v1',F='quran-fonts',CORE=['./','index.html','quran.json','tajweed.json','icon.svg','amiri-quran.woff2','board/','board/pages.json','board/tajweed2.json','letters/','letters/naskh.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
