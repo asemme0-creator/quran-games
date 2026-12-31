@@ -4,13 +4,13 @@ const MT={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',js
 const idb=(m,f)=>new Promise((r,j)=>{const q=indexedDB.open('gate',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>j(q.error);q.onsuccess=()=>{const t=q.result.transaction('k',m),x=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();r(x.result)};t.onerror=()=>j(t.error)}});
 let K=null;const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const key=async()=>{if(K)return K;const s=await idb('readonly',o=>o.get('key')).catch(()=>null);if(!s)return null;const raw=un(s);return K={raw,k:await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}};
-const drop=async()=>{K=null;await idb('readwrite',o=>o.delete('key')).catch(()=>{});await caches.delete(V)};
+const drop=async()=>{K=null;await idb('readwrite',o=>{o.delete('exp');return o.delete('key')}).catch(()=>{});await caches.delete(V)};
 const nameOf=async(k,p)=>{const t=new TextEncoder().encode(p),b=new Uint8Array(k.raw.length+t.length);b.set(k.raw);b.set(t,k.raw.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,14).map(x=>x.toString(16).padStart(2,'0')).join('')};
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data==='v')e.ports[0].postMessage(V);if(e.data==='reset'){K=null;e.ports[0]?.postMessage(1)}if(e.data==='drop')e.waitUntil(drop().then(()=>e.ports[0]?.postMessage(1)))});
 const gate=()=>fetch(B+'index.html',{cache:'no-cache'}).catch(()=>new Response('<!doctype html><meta charset=utf-8><body style="font:700 24px Tahoma;text-align:center;padding:20vh 20px;direction:rtl">افتح الإنترنت مرة واحدة لتسجيل الدخول.',{headers:{'content-type':MT.html}}));
-const serve=async(r,u,ev)=>{let p=decodeURIComponent(u.pathname.slice(B.length));const nav=r.mode==='navigate',k=await key();if(!k)return nav?gate():new Response('',{status:403});
+const serve=async(r,u,ev)=>{let p=decodeURIComponent(u.pathname.slice(B.length));const nav=r.mode==='navigate',k=await key();if(nav&&k){const x=await idb('readonly',o=>o.get('exp')).catch(()=>0);if(x&&Date.now()>x)return gate()}if(!k)return nav?gate():new Response('',{status:403});
  if(p===''||p.endsWith('/'))p+='index.html';const id=B+'e/'+await nameOf(k,p),ext=p.split('.').pop(),c=await caches.open(V);let x;
  // نسخة الجهاز تفتح فورًا إذا تأخر النت، والجديد يُحفظ في الخلفية للمرة القادمة
  const old=await c.match(id),net=fetch(id+u.search.replace(/[^\w=?&.-]/g,''),/^(html|json|js)$/.test(ext)?{cache:'no-cache'}:{}).then(async r=>{if(!r.ok)return{s:r.status};const b=await r.arrayBuffer();c.put(id,new Response(b.slice(0))).catch(()=>{});return{s:200,b}}).catch(()=>null);ev?.waitUntil(net);
